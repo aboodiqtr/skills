@@ -1,0 +1,28 @@
+/* AS Design UI motion. Add after the component styles.
+   One orchestrated entrance, then motion only in answer to an action. */
+:root{--ease:cubic-bezier(.22,1,.36,1);--ease-back:cubic-bezier(.34,1.36,.64,1);--dur-fast:.18s;--dur:.32s;--dur-slow:.9s}
+
+/* 1. Entrance: the hero text rises in, one line after another. */
+@keyframes rise{from{opacity:0;transform:translateY(.45em);filter:blur(6px)}}
+.hero-copy>*{animation:rise .8s var(--ease) backwards;animation-delay:calc(var(--n,0)*90ms + 120ms)}
+
+/* 2. Entrance: the hero shapes start gathered and fan out into their pose.
+      --j (index) and --d (parallax depth) are set by motion.js. */
+.art i{transition:transform .7s var(--ease),opacity .5s var(--ease)}
+.hero .art i{transform:translate3d(calc(var(--mx,0)*var(--d,0px)),calc(var(--my,0)*var(--d,0px)),0) var(--pose);transition-delay:calc(var(--j,0)*45ms)}
+html.intro .hero .art i{transform:rotate(0deg) scale(.5);opacity:0}
+
+/* 3. Answers to actions. */
+#slider{transition:transform .42s var(--ease-back),width .42s var(--ease)}
+details{interpolate-size:allow-keywords}
+details::details-content{height:0;overflow:clip;transition:height var(--dur) var(--ease),content-visibility var(--dur) allow-discrete}
+details[open]::details-content{height:auto}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}}
+dialog[open]{animation:pop .36s var(--ease)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+/* Reduced motion: everything in its final state. */
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important}
+ html.intro .hero .art i,.hero .art i{transform:var(--pose);opacity:1}
+}
